@@ -4,11 +4,6 @@
 
 **Multi-agent berth and tug allocation for the port of Radès**
 
-![Python](https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?logo=python&logoColor=white)
-![SPADE](https://img.shields.io/badge/SPADE-4.2-1F3A5F)
-![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
-![Model](https://img.shields.io/badge/Organisation-AGR-6E5494)
-
 </div>
 
 ---
