@@ -1,0 +1,34 @@
+sequenceDiagram
+  autonumber
+  participant AIS as ais : AISStation
+  participant HM as harbourmaster : HarbourMaster
+  participant B1 as b1 : Berth
+  participant B2 as b2 : Berth
+  participant B3 as b3 : Berth
+  participant S1 as salammbo : Ship
+  participant S2 as medjerda : Ship
+  AIS->>HM: inform (traffic picture) [ont: port]
+  Note over HM: hourly planning round:<br/>Salammbô and Medjerda Star < 20 NM
+  par one Contract Net per ship (own thread)
+    HM->>B1: cfp (Salammbô, 190 m, ETA) [ont: port]
+    HM->>B2: cfp (Salammbô)
+    HM->>B3: cfp (Salammbô)
+    B1-->>HM: propose 05:00 [ont: cnp]
+    B2-->>HM: propose 02:50
+    B3-->>HM: refuse (too short)
+  and
+    HM->>B2: cfp (Medjerda Star, 230 m, ETA)
+    B2-->>HM: propose 02:40
+    Note right of B1: B1 and B3 refuse (too short)
+  end
+  Note over HM: CONFLICT on B2: priority P1 (perishable)<br/>> P2 (containers)
+  HM->>B2: accept-proposal (Salammbô)
+  HM->>B1: reject-proposal (Salammbô)
+  HM->>B2: reject-proposal (Medjerda Star)
+  HM->>S1: inform (berth B2 assigned)
+  HM->>B2: cfp (Medjerda Star) - new round
+  B2-->>HM: propose 06:50
+  HM->>S2: propose (counter-proposal B2 06:50) [ont: port]
+  S2-->>HM: accept-proposal (wait 4.2 h <= max) [ont: rpc]
+  HM->>B2: accept-proposal (Medjerda Star)
+  HM->>S2: inform (berth B2 assigned)

@@ -1,0 +1,8 @@
+stateDiagram-v2
+  [*] --> FREE
+  [*] --> OCCUPIED : ship already moored at start (B1)
+  FREE --> FREE : no slot in the next 30 min
+  FREE --> RESERVED : next slot starts within 30 min<br/>/ inform HarbourMaster "ready", start no-show timer
+  RESERVED --> OCCUPIED : inform "moored" from HarbourMaster
+  RESERVED --> FREE : timer expired (2 h) / NO-SHOW,<br/>release slot, inform HarbourMaster
+  OCCUPIED --> FREE : service time over / inform "free"

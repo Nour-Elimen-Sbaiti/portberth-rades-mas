@@ -1,0 +1,159 @@
+=== PortBerth Radès: the agents join their groups by playing roles ===
+[setup  ] + [Arrivals]   harbourmaster   (HarbourMaster)  joins the group, plays the role
+[setup  ] + [Berthing]   harbourmaster   (HarbourMaster)  joins the group, plays the role
+[setup  ] + [Towage]     harbourmaster   (HarbourMaster)  joins the group, plays the role
+[setup  ] + [Arrivals]   ais             (AISStation)     joins the group, plays the role
+[setup  ] + [Towage]     pilot           (Pilot)          joins the group, plays the role
+[setup  ] + [Berthing]   b1              (Berth)          joins the group, plays the role
+[setup  ] + [Berthing]   b2              (Berth)          joins the group, plays the role
+[setup  ] + [Berthing]   b3              (Berth)          joins the group, plays the role
+[setup  ] ✗ [Berthing]   b4              (Berth)          role REFUSED - entry condition (CdJ) not met: quay inspected this year (fenders, bollards)
+[setup  ] ✗ [Towage]     b3                               wants to talk to the Pilot -> BLOCKED: not a member of [Towage]
+[setup  ] · [Berthing]   b3              (Berth)          tried to call the Pilot directly -> BLOCKED by the Organisation (Towage is not its group)
+[setup  ] + [Towage]     t1              (Tug)            joins the group, plays the role
+[setup  ] + [Towage]     t2              (Tug)            joins the group, plays the role
+[setup  ] + [Towage]     t3              (Tug)            joins the group, plays the role
+[setup  ] + [Arrivals]   salammbo        (Ship)           joins the group, plays the role
+[setup  ] + [Arrivals]   medjerda        (Ship)           joins the group, plays the role
+[setup  ] + [Arrivals]   kerkennah       (Ship)           joins the group, plays the role
+[setup  ] + [Arrivals]   zembra          (Ship)           joins the group, plays the role
+[setup  ] ✗ [Arrivals]   ghost           (Ship)           role REFUSED - entry condition (CdJ) not met: IMO number + pre-arrival notice sent 24 h before
+
+=== Scenario starts: 4 ships approach Radès ===
+[T+00:20] ✗ [Arrivals]   ais             (AISStation)     Zembra Trader: impossible jump 42.0 -> 56.7 NM, frame REMOVED
+[T+01:40] ✗ [Arrivals]   ais             (AISStation)     Kerkennah Bay: impossible jump 38.7 -> 75.5 NM, frame REMOVED
+[T+02:00] ▣ [Arrivals]   harbourmaster   (HarbourMaster)  planning round: Salammbô (12.5 NM, ETA 02:50), Medjerda Star (11.3 NM, ETA 02:40)
+[T+02:00] ← [Berthing]   b1              (Berth)          propose Salammbô: 05:00-09:00 (spare 10 m)
+[T+02:00] ← [Berthing]   b2              (Berth)          propose Salammbô: 02:50-06:50 (spare 70 m)
+[T+02:00] ← [Berthing]   b3              (Berth)          refuse Salammbô: quay 190 m < ship 190 m + 10 m margin
+[T+02:00] ← [Berthing]   b1              (Berth)          refuse Medjerda Star: quay 200 m < ship 230 m + 10 m margin
+[T+02:00] ← [Berthing]   b2              (Berth)          propose Medjerda Star: 02:40-06:40 (spare 30 m)
+[T+02:00] ← [Berthing]   b3              (Berth)          refuse Medjerda Star: quay 190 m < ship 230 m + 10 m margin
+[T+02:00] ⚔ [Berthing]   harbourmaster   (HarbourMaster)  CONFLICT: Salammbô and Medjerda Star both want B2 at 02:40 -> priority to Salammbô (Ro-Ro perishable, P1) over Medjerda Star (containers, P2)
+[T+02:00] ✔ [Berthing]   harbourmaster   (HarbourMaster)  accept-proposal -> B2 for Salammbô
+[T+02:00] ✉ [Arrivals]   salammbo        (Ship)           Salammbô: berth B2 assigned, slot 02:50-06:50
+[T+02:01] → [Arrivals]   harbourmaster   (HarbourMaster)  counter-proposal -> Medjerda Star: B2 at 06:50
+[T+02:01] ← [Arrivals]   medjerda        (Ship)           Medjerda Star: counter-proposal B2 at 06:50 (wait 4.2 h) -> ACCEPTS
+[T+02:01] ✔ [Berthing]   harbourmaster   (HarbourMaster)  accept-proposal -> B2 for Medjerda Star
+[T+02:01] ✉ [Arrivals]   medjerda        (Ship)           Medjerda Star: berth B2 assigned, slot 06:50-10:50
+[T+02:21] ◆ [Berthing]   b2              (Berth)          state FREE -> RESERVED for Salammbô (no-show timer until 04:50)
+[T+02:40] → [Towage]     harbourmaster   (HarbourMaster)  Salammbô at the pilot station, B2 ready -> cfp 1 tug(s) >= 25 t
+[T+02:40] ← [Towage]     t1              (Tug)            propose Salammbô: 35 t, alongside in 10 min
+[T+02:40] ← [Towage]     t2              (Tug)            propose Salammbô: 30 t, alongside in 15 min
+[T+02:40] ← [Towage]     t3              (Tug)            refuse Salammbô: bollard pull 20 t < 25 t
+[T+02:40] → [Towage]     harbourmaster   (HarbourMaster)  request pilot for Salammbô -> B2
+[T+02:40] ✔ [Towage]     pilot           (Pilot)          agree: boards Salammbô with Pilot-1 -> B2
+[T+02:40] ✔ [Towage]     harbourmaster   (HarbourMaster)  accept-proposal -> t1
+[T+02:40] ✘ [Towage]     harbourmaster   (HarbourMaster)  reject-proposal -> t2
+[T+02:50] ✗ [Arrivals]   ais             (AISStation)     Kerkennah Bay: impossible jump 22.3 -> -2.9 NM, frame REMOVED
+[T+02:50] ▶ [Towage]     t1              (Tug)            Salammbô: made fast to the ship
+[T+03:00] ▣ [Arrivals]   harbourmaster   (HarbourMaster)  planning round: Zembra Trader (10.0 NM, ETA 03:50)
+[T+03:00] ← [Berthing]   b1              (Berth)          propose Zembra Trader: 05:00-08:00 (spare 40 m)
+[T+03:00] ← [Berthing]   b2              (Berth)          propose Zembra Trader: 10:50-13:50 (spare 100 m)
+[T+03:00] ← [Berthing]   b3              (Berth)          propose Zembra Trader: 03:50-06:50 (spare 30 m)
+[T+03:00] ✔ [Berthing]   harbourmaster   (HarbourMaster)  accept-proposal -> B3 for Zembra Trader
+[T+03:00] ✉ [Arrivals]   zembra          (Ship)           Zembra Trader: berth B3 assigned, slot 03:50-06:50
+[T+03:05] ▶ [Towage]     t1              (Tug)            Salammbô: pushing to B2
+[T+03:20] ! [Arrivals]   zembra          (Ship)           Zembra Trader: ENGINE FAILURE, speed 0 kn (repair 3 h 30)
+[T+03:20] ▶ [Towage]     t1              (Tug)            Salammbô: done, back to base
+[T+03:20] ⚓ [Berthing]   harbourmaster   (HarbourMaster)  Salammbô MOORED at B2 (planned 02:50, real 03:20)
+[T+03:20] ◆ [Berthing]   b2              (Berth)          state RESERVED -> OCCUPIED by Salammbô until 07:20
+[T+03:20] ⚓ [Arrivals]   salammbo        (Ship)           Salammbô: all fast at B2, unloading starts
+[T+03:21] ◆ [Berthing]   b3              (Berth)          state FREE -> RESERVED for Zembra Trader (no-show timer until 05:50)
+[T+03:50] ✗ [Arrivals]   ais             (AISStation)     Kerkennah Bay: impossible jump 8.3 -> -20.4 NM, frame REMOVED
+[T+04:00] ▣ [Arrivals]   harbourmaster   (HarbourMaster)  planning round: Kerkennah Bay (8.3 NM, ETA 04:36)
+[T+04:00] ← [Berthing]   b1              (Berth)          propose Kerkennah Bay: 05:00-08:20 (spare 30 m)
+[T+04:00] ← [Berthing]   b2              (Berth)          propose Kerkennah Bay: 10:50-14:10 (spare 90 m)
+[T+04:00] ← [Berthing]   b3              (Berth)          propose Kerkennah Bay: 06:50-10:10 (spare 20 m)
+[T+04:00] ✔ [Berthing]   harbourmaster   (HarbourMaster)  accept-proposal -> B1 for Kerkennah Bay
+[T+04:00] ✉ [Arrivals]   kerkennah       (Ship)           Kerkennah Bay: berth B1 assigned, slot 05:00-08:20
+[T+05:00] ◆ [Berthing]   b1              (Berth)          Ulysse leaves; state OCCUPIED -> FREE
+[T+05:00] ◆ [Berthing]   b1              (Berth)          state FREE -> RESERVED for Kerkennah Bay (no-show timer until 07:00)
+[T+05:10] → [Towage]     harbourmaster   (HarbourMaster)  Kerkennah Bay at the pilot station, B1 ready -> cfp 1 tug(s) >= 25 t
+[T+05:10] ← [Towage]     t1              (Tug)            propose Kerkennah Bay: 35 t, alongside in 10 min
+[T+05:10] ← [Towage]     t2              (Tug)            propose Kerkennah Bay: 30 t, alongside in 15 min
+[T+05:10] ← [Towage]     t3              (Tug)            refuse Kerkennah Bay: bollard pull 20 t < 25 t
+[T+05:10] → [Towage]     harbourmaster   (HarbourMaster)  request pilot for Kerkennah Bay -> B1
+[T+05:10] ✔ [Towage]     pilot           (Pilot)          agree: boards Kerkennah Bay with Pilot-1 -> B1
+[T+05:10] ✔ [Towage]     harbourmaster   (HarbourMaster)  accept-proposal -> t1
+[T+05:10] ✘ [Towage]     harbourmaster   (HarbourMaster)  reject-proposal -> t2
+[T+05:20] ▶ [Towage]     t1              (Tug)            Kerkennah Bay: made fast to the ship
+[T+05:35] ▶ [Towage]     t1              (Tug)            Kerkennah Bay: pushing to B1
+[T+05:50] ⏱ [Berthing]   b3              (Berth)          ⏱ Zembra Trader did not come within 120 min -> NO-SHOW, slot released; RESERVED -> FREE
+[T+05:50] ↻ [Berthing]   harbourmaster   (HarbourMaster)  Zembra Trader missed its slot at B3 -> will be re-planned
+[T+05:50] ✉ [Arrivals]   zembra          (Ship)           Zembra Trader: informed that its slot was released (no-show)
+[T+05:51] ▶ [Towage]     t1              (Tug)            Kerkennah Bay: done, back to base
+[T+05:51] ⚓ [Berthing]   harbourmaster   (HarbourMaster)  Kerkennah Bay MOORED at B1 (planned 05:00, real 05:51)
+[T+05:51] ◆ [Berthing]   b1              (Berth)          state RESERVED -> OCCUPIED by Kerkennah Bay until 09:11
+[T+05:51] ⚓ [Arrivals]   kerkennah       (Ship)           Kerkennah Bay: all fast at B1, unloading starts
+[T+06:00] … [Arrivals]   harbourmaster   (HarbourMaster)  Zembra Trader is stopped at sea (6.0 NM) -> not planned this round
+[T+06:50] ~ [Arrivals]   zembra          (Ship)           Zembra Trader: engine repaired, back to 12 kn
+[T+07:00] … [Arrivals]   harbourmaster   (HarbourMaster)  Zembra Trader is stopped at sea (6.0 NM) -> not planned this round
+[T+07:20] ◆ [Berthing]   b2              (Berth)          Salammbô leaves; state OCCUPIED -> FREE
+[T+07:20] ◆ [Berthing]   b2              (Berth)          state FREE -> RESERVED for Medjerda Star (no-show timer until 09:20)
+[T+07:30] → [Towage]     harbourmaster   (HarbourMaster)  Medjerda Star at the pilot station, B2 ready -> cfp 2 tug(s) >= 30 t
+[T+07:30] ← [Towage]     t1              (Tug)            propose Medjerda Star: 35 t, alongside in 10 min
+[T+07:30] ← [Towage]     t2              (Tug)            propose Medjerda Star: 30 t, alongside in 15 min
+[T+07:30] ← [Towage]     t3              (Tug)            refuse Medjerda Star: bollard pull 20 t < 30 t
+[T+07:30] → [Towage]     harbourmaster   (HarbourMaster)  request pilot for Medjerda Star -> B2
+[T+07:30] ✔ [Towage]     pilot           (Pilot)          agree: boards Medjerda Star with Pilot-1 -> B2
+[T+07:30] ✔ [Towage]     harbourmaster   (HarbourMaster)  accept-proposal -> t1
+[T+07:30] ✔ [Towage]     harbourmaster   (HarbourMaster)  accept-proposal -> t2
+[T+07:40] ▶ [Towage]     t1              (Tug)            Medjerda Star: made fast to the ship
+[T+07:45] ▶ [Towage]     t2              (Tug)            Medjerda Star: made fast to the ship
+[T+07:55] ▶ [Towage]     t1              (Tug)            Medjerda Star: pushing to B2
+[T+08:00] ▣ [Arrivals]   harbourmaster   (HarbourMaster)  planning round: Zembra Trader (0.0 NM, ETA 08:00)
+[T+08:00] ← [Berthing]   b1              (Berth)          propose Zembra Trader: 09:11-12:11 (spare 40 m)
+[T+08:00] ← [Berthing]   b2              (Berth)          propose Zembra Trader: 10:50-13:50 (spare 100 m)
+[T+08:00] ← [Berthing]   b3              (Berth)          propose Zembra Trader: 08:00-11:00 (spare 30 m)
+[T+08:00] ✔ [Berthing]   harbourmaster   (HarbourMaster)  accept-proposal -> B3 for Zembra Trader
+[T+08:00] ✉ [Arrivals]   zembra          (Ship)           Zembra Trader: berth B3 assigned, slot 08:00-11:00
+[T+08:00] ▶ [Towage]     t2              (Tug)            Medjerda Star: pushing to B2
+[T+08:02] ◆ [Berthing]   b3              (Berth)          state FREE -> RESERVED for Zembra Trader (no-show timer until 10:02)
+[T+08:10] → [Towage]     harbourmaster   (HarbourMaster)  Zembra Trader at the pilot station, B3 ready -> cfp 1 tug(s) >= 25 t
+[T+08:10] ← [Towage]     t1              (Tug)            refuse Zembra Trader: busy with another ship
+[T+08:10] ← [Towage]     t2              (Tug)            refuse Zembra Trader: busy with another ship
+[T+08:10] ← [Towage]     t3              (Tug)            refuse Zembra Trader: bollard pull 20 t < 25 t
+[T+08:10] ! [Towage]     harbourmaster   (HarbourMaster)  not enough tugs for Zembra Trader -> retry in 10 min
+[T+08:11] ▶ [Towage]     t1              (Tug)            Medjerda Star: done, back to base
+[T+08:16] ▶ [Towage]     t2              (Tug)            Medjerda Star: done, back to base
+[T+08:16] ⚓ [Berthing]   harbourmaster   (HarbourMaster)  Medjerda Star MOORED at B2 (planned 06:50, real 08:16)
+[T+08:16] ◆ [Berthing]   b2              (Berth)          state RESERVED -> OCCUPIED by Medjerda Star until 12:16
+[T+08:16] ⚓ [Arrivals]   medjerda        (Ship)           Medjerda Star: all fast at B2, unloading starts
+[T+08:19] → [Towage]     harbourmaster   (HarbourMaster)  Zembra Trader at the pilot station, B3 ready -> cfp 1 tug(s) >= 25 t
+[T+08:19] ← [Towage]     t1              (Tug)            propose Zembra Trader: 35 t, alongside in 10 min
+[T+08:19] ← [Towage]     t2              (Tug)            propose Zembra Trader: 30 t, alongside in 15 min
+[T+08:19] ← [Towage]     t3              (Tug)            refuse Zembra Trader: bollard pull 20 t < 25 t
+[T+08:19] → [Towage]     harbourmaster   (HarbourMaster)  request pilot for Zembra Trader -> B3
+[T+08:19] ✔ [Towage]     pilot           (Pilot)          agree: boards Zembra Trader with Pilot-1 -> B3
+[T+08:19] ✔ [Towage]     harbourmaster   (HarbourMaster)  accept-proposal -> t1
+[T+08:19] ✘ [Towage]     harbourmaster   (HarbourMaster)  reject-proposal -> t2
+[T+08:30] ▶ [Towage]     t1              (Tug)            Zembra Trader: made fast to the ship
+[T+08:45] ▶ [Towage]     t1              (Tug)            Zembra Trader: pushing to B3
+[T+09:00] ▶ [Towage]     t1              (Tug)            Zembra Trader: done, back to base
+[T+09:00] ⚓ [Berthing]   harbourmaster   (HarbourMaster)  Zembra Trader MOORED at B3 (planned 08:00, real 09:00)
+[T+09:00] ◆ [Berthing]   b3              (Berth)          state RESERVED -> OCCUPIED by Zembra Trader until 12:00
+[T+09:00] ⚓ [Arrivals]   zembra          (Ship)           Zembra Trader: all fast at B3, unloading starts
+[T+09:11] ◆ [Berthing]   b1              (Berth)          Kerkennah Bay leaves; state OCCUPIED -> FREE
+[T+12:00] ◆ [Berthing]   b3              (Berth)          Zembra Trader leaves; state OCCUPIED -> FREE
+[T+12:16] ◆ [Berthing]   b2              (Berth)          Medjerda Star leaves; state OCCUPIED -> FREE
+
+=== Final berth plan (simulated time 12:25) ===
+  ship            berth planned       status
+  Salammbô        B2    02:50-06:50   left
+  Kerkennah Bay   B1    05:00-08:20   left
+  Medjerda Star   B2    06:50-10:50   left
+  Zembra Trader   B3    08:00-11:00   left
+
+=== Final organisation ===
+  Arrivals  AISStation     <- ais
+  Arrivals  HarbourMaster  <- harbourmaster
+  Arrivals  Ship           <- salammbo, medjerda, kerkennah, zembra
+  Berthing  Berth          <- b1, b2, b3
+  Berthing  HarbourMaster  <- harbourmaster
+  Towage    HarbourMaster  <- harbourmaster
+  Towage    Pilot          <- pilot
+  Towage    Tug            <- t1, t2, t3
+
+messages exchanged: 959   refusals / blocked by the Organisation: 3
+corrupted AIS frames removed: 4   ships served: 4/4

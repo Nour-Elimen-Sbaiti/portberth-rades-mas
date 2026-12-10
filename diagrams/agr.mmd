@@ -1,0 +1,23 @@
+flowchart LR
+  subgraph ARR["Group: Arrivals"]
+    rS([Ship]); rA([AISStation]); rH1([HarbourMaster])
+  end
+  subgraph BER["Group: Berthing"]
+    rH2([HarbourMaster]); rB([Berth])
+  end
+  subgraph TOW["Group: Towage"]
+    rH3([HarbourMaster]); rT([Tug]); rP([Pilot])
+  end
+  aShips["salammbo, medjerda,<br/>kerkennah, zembra"]:::ag --> rS
+  aGhost["ghost"]:::refused -. "CdJ refused<br/>(no pre-arrival notice)" .-> rS
+  aAIS["ais"]:::ag --> rA
+  aHM["harbourmaster"]:::hm --> rH1
+  aHM --> rH2
+  aHM --> rH3
+  aB["b1, b2, b3"]:::ag --> rB
+  aB4["b4"]:::refused -. "CdJ refused<br/>(not inspected)" .-> rB
+  aT["t1, t2, t3"]:::ag --> rT
+  aP["pilot"]:::ag --> rP
+  classDef ag fill:#eef3fb,stroke:#3b5b92
+  classDef hm fill:#fff1d6,stroke:#b07a12,stroke-width:2px
+  classDef refused fill:#fbe9e9,stroke:#b23b3b,stroke-dasharray:4 3
